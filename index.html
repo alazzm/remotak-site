@@ -1,51 +1,310 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remotak · ريموتك</title>
-<meta name="description" content="ريموتك: ريموت عبر Wi‑Fi لأجهزة Google TV وAndroid TV وتلفزيونات Samsung وLG وSony وPhilips وأجهزة Roku. Remotak: a Wi‑Fi remote for Google TV, Android TV, Samsung, LG and Roku.">
+<title>ريموتك · Remotak: ريموت تلفاز عبر Wi‑Fi</title>
+<meta name="description" content="ريموتك: ريموت عبر Wi‑Fi لأجهزة Google TV وAndroid TV وتلفزيونات Samsung وLG وSony وPhilips وأجهزة Roku. Remotak: a Wi‑Fi remote for Google TV, Android TV, Samsung, LG, Sony, Philips and Roku.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0d0f13">
 <link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<!-- System fonts only: the site, like the app, makes no requests to anyone else. -->
 <style>
-  :root { --bg: #ffffff; --fg: #181b22; --muted: #5a6170; --accent: #12907f; --line: #e3e6eb; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #181b22; --fg: #eef0f3; --muted: #a3a9b5; --accent: #3dd6c4; --line: #2c313b; }
+  :root {
+    --bg: #0d0f13; --surface: #181b22; --surface-hi: #232733; --line: #2e3340;
+    --text: #f2f4f8; --dim: #9aa3b2; --accent: #3dd6c4; --accent-ink: #3dd6c4; --on-accent: #06231d;
+    --power: #ff5a5f;
+    --raised-top: #30353f; --raised-mid: #1d2129; --raised-bottom: #14171d;
+    --screen-top: #090b0f; --screen-bottom: #121520;
+    --font: "SF Arabic", "Geeza Pro", "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
   }
-  body { margin: 0; background: var(--bg); color: var(--fg);
-         font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-  main { max-width: 640px; margin: 0 auto; padding: 48px 16px 64px; text-align: center; }
-  img { width: 128px; height: 128px; border-radius: 28px; }
-  h1 { font-size: 2rem; margin: 16px 0 4px; }
-  p { margin: 4px 0; }
-  .muted { color: var(--muted); }
-  section { padding: 24px 0; }
-  section + section { border-top: 1px solid var(--line); }
-  footer { border-top: 1px solid var(--line); padding-top: 24px; margin-top: 16px; }
-  a { color: var(--accent); }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #e8ebf0; --surface: #f4f6f9; --surface-hi: #ffffff; --line: #c3c9d4;
+      --text: #14171d; --dim: #515968; --accent-ink: #07695e;
+      --raised-top: #ffffff; --raised-mid: #f1f3f6; --raised-bottom: #dde1e8;
+    }
+  }
+  html.en { --font: -apple-system, "SF Pro Text", "Segoe UI", Roboto, system-ui, sans-serif; }
+  html.ar [data-l="en"], html.en [data-l="ar"] { display: none !important; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 18px/1.7 var(--font); -webkit-font-smoothing: antialiased; }
+  html.en body { line-height: 1.6; }
+  a { color: var(--accent-ink); text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  header.bar { display: flex; align-items: center; justify-content: space-between; padding-block: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  .lang { font: inherit; font-size: .95rem; color: var(--text); background: var(--surface); border: 1px solid var(--line);
+          border-radius: 999px; padding: 8px 18px; min-height: 44px; cursor: pointer; }
+
+  /* Hero */
+  .hero > * { min-width: 0; }
+  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; padding-block: 40px 72px; }
+  h1 { font-size: clamp(2.4rem, 5.5vw, 3.6rem); line-height: 1.2; margin: 0 0 20px; font-weight: 800; letter-spacing: -.01em; }
+  html.ar h1 { letter-spacing: 0; line-height: 1.35; }
+  .lede { font-size: 1.2rem; color: var(--dim); margin: 0 0 32px; max-width: 34em; }
+  .get { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; }
+  .btn { display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 16px;
+         background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+  .soon { color: var(--dim); font-size: .95rem; }
+
+  /* The remote: the one loud thing on the page */
+  .device { display: grid; justify-items: center; gap: 20px; }
+  .tv { width: 100%; max-width: 380px; aspect-ratio: 16 / 9; border-radius: 14px; padding: 6%;
+        background: linear-gradient(var(--screen-top), var(--screen-bottom)); border: 6px solid #1f232b;
+        box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); position: relative; overflow: hidden; color: #f2f4f8; }
+  .tv .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6%; height: 52%; margin-top: 10%; direction: ltr; }
+  .tile { border-radius: 8px; display: grid; place-items: center; font-weight: 800; font-size: clamp(1rem, 3vw, 1.4rem);
+          transition: transform .18s ease, box-shadow .18s ease; }
+  html.ar .tile { font-size: clamp(1.3rem, 4vw, 1.8rem); }
+  .tile.on { transform: scale(1.14); box-shadow: 0 0 0 3px #f2f4f8; }
+  .tv .caption { position: absolute; inset-inline: 0; bottom: 8%; text-align: center; font-size: .85rem; color: #9aa3b2; }
+  .tv .open { position: absolute; inset: 0; display: grid; place-items: center; font-size: 1.6rem; font-weight: 800; }
+  .tv .open[hidden], .tv .vol[hidden] { display: none; }
+  .tv .vol { position: absolute; top: 10%; inset-inline-end: 6%; width: 38%; height: 6px; border-radius: 3px; background: #2e3340; direction: ltr; }
+  .tv .vol i { display: block; height: 100%; border-radius: 3px; background: #3dd6c4; transition: width .15s; }
+  .tv.off > * { visibility: hidden; }
+  .tv.off { background: #050608; }
+
+  .remote { background: linear-gradient(var(--raised-top), var(--raised-mid) 30%, var(--raised-bottom));
+            border: 1px solid var(--line); border-radius: 40px; padding: 22px 26px 26px; display: grid; gap: 18px;
+            box-shadow: 0 24px 48px -28px rgba(0,0,0,.55); }
+  .remote .top { display: flex; justify-content: space-between; direction: ltr; }
+  .key { font: inherit; color: var(--text); background: var(--surface-hi); border: 1px solid var(--line); cursor: pointer;
+         width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; touch-action: manipulation; }
+  .key:active, .key.hit { background: var(--accent); color: var(--on-accent); }
+  .key svg { width: 22px; height: 22px; }
+  .key.power { color: var(--power); }
+  .key.power:active, .key.power.hit { background: var(--power); color: #2b0607; }
+  /* D-pad arrows are physical directions, so they stay unmirrored in Arabic. */
+  .pad { direction: ltr; width: 196px; height: 196px; border-radius: 50%; position: relative;
+         background: var(--surface); border: 1px solid var(--line); }
+  .pad .key { position: absolute; background: transparent; border: 0; width: 56px; height: 56px; }
+  .pad .up { top: 6px; left: 70px; } .pad .down { bottom: 6px; left: 70px; }
+  .pad .left { left: 6px; top: 70px; } .pad .right { right: 6px; top: 70px; }
+  .pad .ok { left: 52px; top: 52px; width: 92px; height: 92px; background: var(--surface-hi); border: 1px solid var(--line); font-weight: 800; }
+  .pad .key:active, .pad .key.hit { background: var(--accent); color: var(--on-accent); }
+  .try { color: var(--dim); font-size: .9rem; margin: 0; text-align: center; }
+
+  /* Quiet sections */
+  section { padding-block: 64px; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.7rem; line-height: 1.3; margin: 0 0 12px; }
+  .sub { color: var(--dim); margin: 0 0 32px; max-width: 40em; }
+  .brands { display: flex; flex-wrap: wrap; gap: 14px 36px; list-style: none; padding: 0; margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .brands span { display: block; font-size: .85rem; font-weight: 400; color: var(--dim); }
+
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; counter-reset: s; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+                      border: 2px solid var(--accent-ink); color: var(--accent-ink); font-weight: 800; margin-bottom: 12px; }
+  html.ar .steps li::before { content: counter(s, arabic-indic); }
+  .steps b { display: block; margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--dim); }
+
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .plans h3 { font-size: 1.25rem; margin: 0 0 4px; }
+  .plans .price { color: var(--dim); margin: 0 0 16px; }
+  .plans ul { margin: 0; padding-inline-start: 1.2em; }
+  .plans li { margin-bottom: 6px; }
+  .plans li::marker { color: var(--accent-ink); }
+
+  .promise { font-size: 1.35rem; line-height: 1.6; max-width: 32em; margin: 0; }
+  footer { border-top: 1px solid var(--line); padding-block: 40px 56px; color: var(--dim); font-size: .95rem; }
+  footer p { margin: 0 0 8px; }
+
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 16px 56px; }
+    .steps, .plans { grid-template-columns: 1fr; gap: 28px; }
+    section { padding-block: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <img src="icon.png" alt="">
+<div class="wrap">
+  <header class="bar">
+    <a class="brand" href="./"><img src="icon.png" alt=""><span data-l="ar">ريموتك</span><span data-l="en">Remotak</span></a>
+    <button class="lang" id="lang" type="button"><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">العربية</span></button>
+  </header>
 
-  <section lang="ar" dir="rtl">
-    <h1>ريموتك</h1>
-    <p>حوّل هاتفك إلى ريموت لتلفازك عبر Wi‑Fi.</p>
-    <p class="muted">يعمل مع أجهزة Google TV وAndroid TV وتلفزيونات Samsung وLG وSony وPhilips وأجهزة Roku. بلا إعلانات وبلا حساب، ولا يرسل أي بيانات خارج شبكتك المنزلية.</p>
-  </section>
+  <main>
+    <div class="hero">
+      <div>
+        <h1 data-l="ar">هاتفك هو ريموت التلفاز.</h1>
+        <h1 data-l="en">Your phone is the TV remote.</h1>
+        <p class="lede" data-l="ar">ريموتك يتحكم بتلفازك عبر Wi‑Fi: أسهم ولوحة لمس، صوت وقنوات، وكتابة بالعربي في خانة البحث. بلا إعلانات وبلا حساب.</p>
+        <p class="lede" data-l="en">Remotak controls your TV over Wi‑Fi: arrows and a touchpad, volume and channels, and typing straight into the TV's search. No ads, no account.</p>
+        <div class="get">
+          <a class="btn" href="https://apps.apple.com/app/id6828119815">
+            <span data-l="ar">حمّله من App Store</span><span data-l="en">Get it on the App Store</span></a>
+          <span class="soon" data-l="ar">وقريباً على Google Play</span>
+          <span class="soon" data-l="en">Coming soon to Google Play</span>
+        </div>
+      </div>
 
-  <section lang="en" dir="ltr">
-    <h1>Remotak</h1>
-    <p>Turn your phone into a Wi‑Fi remote for your TV.</p>
-    <p class="muted">Works with Google TV, Android TV, Samsung, LG, Sony and Philips TVs, and Roku. No ads, no account, and no data leaves your home network.</p>
-  </section>
+      <div class="device">
+        <div class="tv" id="tv" aria-live="polite">
+          <div class="vol" id="volbar" hidden><i id="vol" style="width:40%"></i></div>
+          <div class="row" id="row"></div>
+          <div class="caption" id="caption"></div>
+          <div class="open" id="open" hidden></div>
+        </div>
+        <div class="remote">
+          <div class="top">
+            <button class="key power" data-k="power" type="button" aria-label="تشغيل أو إيقاف · Power">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v8M6.3 6.8a8 8 0 1 0 11.4 0"/></svg></button>
+            <button class="key" data-k="back" type="button" aria-label="رجوع · Back">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+            <button class="key" data-k="voldown" type="button" aria-label="خفض الصوت · Volume down">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12"/></svg></button>
+            <button class="key" data-k="volup" type="button" aria-label="رفع الصوت · Volume up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 12h12M12 6v12"/></svg></button>
+          </div>
+          <div class="pad">
+            <button class="key up" data-k="up" type="button" aria-label="أعلى · Up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+            <button class="key left" data-k="left" type="button" aria-label="يسار · Left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+            <button class="key ok" data-k="ok" type="button" aria-label="موافق · OK">OK</button>
+            <button class="key right" data-k="right" type="button" aria-label="يمين · Right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+            <button class="key down" data-k="down" type="button" aria-label="أسفل · Down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+          </div>
+        </div>
+        <p class="try" data-l="ar">جرّب الأزرار، أو أسهم لوحة المفاتيح.</p>
+        <p class="try" data-l="en">Try the buttons, or your arrow keys.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2 data-l="ar">يعمل مع تلفازك</h2>
+      <h2 data-l="en">Works with your TV</h2>
+      <p class="sub" data-l="ar">يجد ريموتك التلفاز على شبكتك تلقائياً، أو أدخل عنوانه يدوياً. لا يحتاج وضع المطوّر ولا أي إعداد معقّد.</p>
+      <p class="sub" data-l="en">Remotak finds the TV on your network, or you type its address. No developer mode, nothing complicated.</p>
+      <ul class="brands">
+        <li lang="en">Google TV<span data-l="ar" lang="ar">وAndroid TV</span><span data-l="en">and Android TV</span></li>
+        <li lang="en">Samsung<span data-l="ar" lang="ar">موديلات 2016 وما بعدها</span><span data-l="en">2016 and later</span></li>
+        <li lang="en">LG<span>webOS</span></li>
+        <li lang="en">Sony<span>BRAVIA</span></li>
+        <li lang="en">Philips</li>
+        <li lang="en">Roku</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 data-l="ar">ثلاث خطوات</h2>
+      <h2 data-l="en">Three steps</h2>
+      <ol class="steps">
+        <li><b data-l="ar">الشبكة نفسها</b><b data-l="en">Same Wi‑Fi</b>
+          <p data-l="ar">اربط الهاتف والتلفاز بشبكة المنزل نفسها.</p><p data-l="en">Put the phone and the TV on the same home network.</p></li>
+        <li><b data-l="ar">اختر التلفاز</b><b data-l="en">Pick the TV</b>
+          <p data-l="ar">افتح ريموتك واختر تلفازك من القائمة.</p><p data-l="en">Open Remotak and pick your TV from the list.</p></li>
+        <li><b data-l="ar">وافق على التلفاز</b><b data-l="en">Approve on the TV</b>
+          <p data-l="ar">أدخل الرمز الظاهر على الشاشة أو اضغط «سماح»، مرة واحدة فقط.</p><p data-l="en">Enter the code on screen or press Allow, just once.</p></li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 data-l="ar">مجاني، ومعه Remotak Pro لمن يريد المزيد</h2>
+      <h2 data-l="en">Free, with Remotak Pro for more</h2>
+      <div class="plans">
+        <div>
+          <h3 data-l="ar">مجاني دائماً</h3><h3 data-l="en">Free forever</h3>
+          <p class="price" data-l="ar">لتلفاز واحد</p><p class="price" data-l="en">For one TV</p>
+          <ul data-l="ar"><li>الأسهم ولوحة اللمس</li><li>الصوت والقنوات والتشغيل</li><li>فتح التطبيقات والأرقام</li><li>الربط والاتصال التلقائي</li></ul>
+          <ul data-l="en"><li>D‑pad and touchpad</li><li>Volume, channels and power</li><li>Open apps, number keys</li><li>Pairing and auto‑reconnect</li></ul>
+        </div>
+        <div>
+          <h3>Remotak Pro</h3>
+          <p class="price" data-l="ar">5.99 دولار مرة واحدة، أو 1.99 دولار سنوياً</p>
+          <p class="price" data-l="en">$5.99 once, or $1.99 a year</p>
+          <ul data-l="ar"><li>الكتابة والبحث الصوتي على التلفاز</li><li>روتينات، ومواقيت الصلاة ووقت النوم</li><li>مؤقت النوم</li><li>المفضلة وأزرار على ذوقك</li><li>الودجت والاختصارات وSiri</li><li>ريموت Apple Watch وWear OS</li><li>أجهزة تلفاز بلا حد</li></ul>
+          <ul data-l="en"><li>Keyboard and voice search on the TV</li><li>Routines, prayer times and bedtime</li><li>Sleep timer</li><li>Favorites and your own button layout</li><li>Widgets, shortcuts and Siri</li><li>Apple Watch and Wear OS remote</li><li>Unlimited TVs</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-l="ar">يبقى في بيتك</h2>
+      <h2 data-l="en">It stays in your home</h2>
+      <p class="promise" data-l="ar">يتحدث ريموتك مع التلفاز مباشرة عبر شبكتك. لا خوادم، ولا تتبّع، ولا إعلانات، والبحث الصوتي يُفهم على الهاتف نفسه.</p>
+      <p class="promise" data-l="en">Remotak talks to your TV directly over your network. No servers, no tracking, no ads, and voice search is understood on the phone itself.</p>
+    </section>
+  </main>
 
   <footer>
-    <p><a href="privacy.html">سياسة الخصوصية · Privacy Policy</a></p>
-    <p class="muted">للدعم أو أي استفسار · For support or any question:
+    <p><a href="privacy.html"><span data-l="ar">سياسة الخصوصية</span><span data-l="en">Privacy Policy</span></a></p>
+    <p><span data-l="ar">للدعم أو أي استفسار:</span><span data-l="en">Support and questions:</span>
       <a href="mailto:remotak.TV.app@gmail.com">remotak.TV.app@gmail.com</a></p>
-    <p class="muted">Remotak is not affiliated with Google, Samsung, LG, Sony, Philips or Roku.</p>
+    <p lang="en" dir="ltr">Remotak is not affiliated with Google, Samsung, LG, Sony, Philips or Roku.</p>
   </footer>
-</main>
+</div>
+
+<script>
+(() => {
+  const html = document.documentElement;
+  const $ = (id) => document.getElementById(id);
+
+  // Demo TV: colored letter tiles, never real logos.
+  const tiles = [
+    { c: '#e5484d', ar: 'أفلام', en: 'Films' }, { c: '#3e63dd', ar: 'رياضة', en: 'Sports' },
+    { c: '#30a46c', ar: 'وثائقي', en: 'Docs' }, { c: '#c27c0e', ar: 'كرتون', en: 'Kids' },
+    { c: '#8e4ec6', ar: 'موسيقى', en: 'Music' } ];
+  let at = 0, opened = false, on = true, vol = 4, volTimer;
+
+  function render() {
+    const name = (t) => html.lang === 'ar' ? t.ar : t.en;
+    $('row').innerHTML = tiles.map((t, i) =>
+      `<div class="tile${i === at ? ' on' : ''}" style="background:${t.c}">${name(t)[0]}</div>`).join('');
+    $('caption').textContent = name(tiles[at]);
+    $('open').hidden = !opened;
+    $('open').style.background = tiles[at].c;
+    $('open').textContent = name(tiles[at]);
+    $('tv').classList.toggle('off', !on);
+  }
+
+  function setLang(l) {
+    html.lang = l; html.dir = l === 'ar' ? 'rtl' : 'ltr'; html.className = l;
+    document.title = l === 'ar' ? 'ريموتك · Remotak: ريموت تلفاز عبر Wi‑Fi' : 'Remotak · ريموتك: a Wi‑Fi TV remote';
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    render();
+  }
+  $('lang').onclick = () => setLang(html.lang === 'ar' ? 'en' : 'ar');
+
+  function press(k) {
+    if (k === 'power') { on = !on; opened = false; }
+    if (!on) return render();
+    // Left and right are physical directions on the TV, in both languages.
+    if (k === 'left' && !opened) at = Math.max(0, at - 1);
+    if (k === 'right' && !opened) at = Math.min(tiles.length - 1, at + 1);
+    if (k === 'ok') opened = true;
+    if (k === 'back') opened = false;
+    if (k === 'volup' || k === 'voldown') {
+      vol = Math.max(0, Math.min(10, vol + (k === 'volup' ? 1 : -1)));
+      $('vol').style.width = vol * 10 + '%'; $('volbar').hidden = false;
+      clearTimeout(volTimer); volTimer = setTimeout(() => { $('volbar').hidden = true; }, 1200);
+    }
+    render();
+  }
+  document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => press(b.dataset.k)));
+
+  const keys = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Enter: 'ok', Backspace: 'back', Escape: 'back' };
+  document.addEventListener('keydown', (e) => {
+    const k = keys[e.key];
+    if (!k || e.target.closest('a, button, input')) return;
+    e.preventDefault(); press(k);
+    const b = document.querySelector(`[data-k="${k}"]`);
+    b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140);
+  });
+
+  let saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  const q = new URLSearchParams(location.search).get('lang');
+  setLang(q === 'en' || q === 'ar' ? q : saved || (/^ar/i.test(navigator.language || 'ar') ? 'ar' : 'en'));
+})();
+</script>
 </body>
 </html>
