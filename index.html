@@ -92,6 +92,13 @@
   .pad .key:active, .pad .key.hit { background: var(--accent); color: var(--on-accent); }
   .try { color: var(--dim); font-size: .9rem; margin: 0; text-align: center; }
 
+  /* Real app screens, under the demo */
+  .screens { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; list-style: none; margin: 0; padding: 0 0 72px; }
+  .screens figure { margin: 0; }
+  .screens img { display: block; width: 100%; height: auto; aspect-ratio: 1206 / 2622; border-radius: 28px;
+                 border: 1px solid var(--line); background: var(--surface); box-shadow: 0 24px 48px -30px rgba(0,0,0,.6); }
+  .screens figcaption { text-align: center; color: var(--dim); font-size: .95rem; margin-top: 12px; }
+
   /* Quiet sections */
   section { padding-block: 64px; border-top: 1px solid var(--line); }
   h2 { font-size: 1.7rem; line-height: 1.3; margin: 0 0 12px; }
@@ -114,13 +121,23 @@
   .plans li { margin-bottom: 6px; }
   .plans li::marker { color: var(--accent-ink); }
 
+  .next { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; }
+  .next b { display: block; margin-bottom: 2px; }
+  .next p { margin: 0; color: var(--dim); }
+  .next .pro { font-size: .8rem; font-weight: 700; color: var(--accent-ink); border: 1px solid var(--accent-ink);
+               border-radius: 999px; padding: 0 8px; margin-inline-start: 8px; vertical-align: 2px; }
+
   .promise { font-size: 1.35rem; line-height: 1.6; max-width: 32em; margin: 0; }
   footer { border-top: 1px solid var(--line); padding-block: 40px 56px; color: var(--dim); font-size: .95rem; }
   footer p { margin: 0 0 8px; }
 
   @media (max-width: 820px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 16px 56px; }
-    .steps, .plans { grid-template-columns: 1fr; gap: 28px; }
+    .steps, .plans, .next { grid-template-columns: 1fr; gap: 28px; }
+    /* Phones swipe sideways instead of shrinking to stamps. */
+    .screens { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 56px;
+               margin-inline: -24px; padding-inline: 24px; }
+    .screens li { flex: 0 0 62%; scroll-snap-align: center; }
     section { padding-block: 48px; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -179,6 +196,25 @@
       </div>
     </div>
 
+    <ul class="screens">
+      <li><figure>
+        <img data-l="ar" src="shots/ar-1-remote.jpg" width="540" height="1174" loading="lazy" alt="شاشة الريموت في ريموتك">
+        <img data-l="en" src="shots/en-1-remote.jpg" width="540" height="1174" loading="lazy" alt="Remotak's remote screen">
+        <figcaption><span data-l="ar">الريموت</span><span data-l="en">The remote</span></figcaption></figure></li>
+      <li><figure>
+        <img data-l="ar" src="shots/ar-2-touchpad.jpg" width="540" height="1174" loading="lazy" alt="شاشة لوحة اللمس في ريموتك">
+        <img data-l="en" src="shots/en-2-touchpad.jpg" width="540" height="1174" loading="lazy" alt="Remotak's touchpad screen">
+        <figcaption><span data-l="ar">لوحة اللمس</span><span data-l="en">Touchpad</span></figcaption></figure></li>
+      <li><figure>
+        <img data-l="ar" src="shots/ar-3-apps.jpg" width="540" height="1174" loading="lazy" alt="شاشة التطبيقات في ريموتك">
+        <img data-l="en" src="shots/en-3-apps.jpg" width="540" height="1174" loading="lazy" alt="Remotak's apps screen">
+        <figcaption><span data-l="ar">التطبيقات</span><span data-l="en">Apps</span></figcaption></figure></li>
+      <li><figure>
+        <img data-l="ar" src="shots/ar-5-routines.jpg" width="540" height="1174" loading="lazy" alt="شاشة الروتينات في ريموتك">
+        <img data-l="en" src="shots/en-5-routines.jpg" width="540" height="1174" loading="lazy" alt="Remotak's routines screen">
+        <figcaption><span data-l="ar">الروتينات</span><span data-l="en">Routines</span></figcaption></figure></li>
+    </ul>
+
     <section>
       <h2 data-l="ar">يعمل مع تلفازك</h2>
       <h2 data-l="en">Works with your TV</h2>
@@ -219,12 +255,39 @@
         </div>
         <div>
           <h3>Remotak Pro</h3>
-          <p class="price" data-l="ar">5.99 دولار مرة واحدة، أو 1.99 دولار سنوياً</p>
-          <p class="price" data-l="en">$5.99 once, or $1.99 a year</p>
+          <p class="price" data-l="ar">5.99 دولار مرة واحدة، أو 1.99 دولار سنوياً. بلا اشتراك أسبوعي.</p>
+          <p class="price" data-l="en">$5.99 once, or $1.99 a year. No weekly subscription.</p>
           <ul data-l="ar"><li>الكتابة والبحث الصوتي على التلفاز</li><li>روتينات، ومواقيت الصلاة ووقت النوم</li><li>مؤقت النوم</li><li>المفضلة وأزرار على ذوقك</li><li>الودجت والاختصارات وSiri</li><li>ريموت Apple Watch وWear OS</li><li>أجهزة تلفاز بلا حد</li></ul>
           <ul data-l="en"><li>Keyboard and voice search on the TV</li><li>Routines, prayer times and bedtime</li><li>Sleep timer</li><li>Favorites and your own button layout</li><li>Widgets, shortcuts and Siri</li><li>Apple Watch and Wear OS remote</li><li>Unlimited TVs</li></ul>
         </div>
       </div>
+    </section>
+
+    <section>
+      <h2 data-l="ar">في التحديث القادم</h2>
+      <h2 data-l="en">Coming in the next update</h2>
+      <p class="sub" data-l="ar">جاهزة قبل رمضان. ما عليه علامة Pro يأتي مع Remotak Pro، والباقي مجاني.</p>
+      <p class="sub" data-l="en">Ready before Ramadan. Features marked Pro come with Remotak Pro; the rest are free.</p>
+      <ul class="next">
+        <li><b><span data-l="ar">باقة رمضان</span><span data-l="en">Ramadan pack</span><span class="pro">Pro</span></b>
+          <p data-l="ar">روتين عند الإفطار يوقف ما يُعرض ويكتم الصوت، وتذكير بالسحور قبل الفجر يطفئ التلفاز. يعمل في أيام رمضان فقط.</p>
+          <p data-l="en">An iftar routine that pauses and mutes the TV, and a suhoor reminder before Fajr that turns it off. Only on Ramadan days.</p></li>
+        <li><b><span data-l="ar">الروتين على أكثر من تلفاز</span><span data-l="en">Routines on several TVs</span><span class="pro">Pro</span></b>
+          <p data-l="ar">اختر لكل روتين تلفازاً واحداً أو عدة أجهزة أو كل أجهزة البيت، مثل إطفاء الجميع عند النوم.</p>
+          <p data-l="en">Run a routine on one TV, a few, or every TV in the house, like turning them all off at bedtime.</p></li>
+        <li><b><span data-l="ar">أزرار سريعة خارج التطبيق</span><span data-l="en">Quick controls outside the app</span><span class="pro">Pro</span></b>
+          <p data-l="ar">التشغيل وكتم الصوت والإيقاف المؤقت من مركز التحكم وشاشة القفل وزر الإجراء في iPhone، ومن الإعدادات السريعة في Android.</p>
+          <p data-l="en">Power, mute and play/pause from Control Center, the Lock Screen and the Action button on iPhone, and from Quick Settings on Android.</p></li>
+        <li><b><span data-l="ar">عدّاد مؤقت النوم على شاشة القفل</span><span data-l="en">Sleep timer on the Lock Screen</span><span class="pro">Pro</span></b>
+          <p data-l="ar">ترى الوقت المتبقي قبل إطفاء التلفاز دون فتح الهاتف.</p>
+          <p data-l="en">See how long until the TV turns off without unlocking your phone.</p></li>
+        <li><b><span data-l="ar">الوضع المبسّط</span><span data-l="en">Simple mode</span></b>
+          <p data-l="ar">أزرار كبيرة قليلة بأسماء واضحة، تناسب كبار السن والأطفال. مجاني.</p>
+          <p data-l="en">A few big, clearly labelled buttons for parents, grandparents and kids. Free.</p></li>
+        <li><b><span data-l="ar">اختيار مدخل HDMI والصوت فقط</span><span data-l="en">HDMI picker and sound only</span></b>
+          <p data-l="ar">انتقل إلى HDMI الذي تريده مباشرة، وأطفئ الشاشة مع بقاء الصوت لتلاوة القرآن أو الإذاعة. في التلفزيونات التي تدعم ذلك. مجاني.</p>
+          <p data-l="en">Jump straight to the HDMI input you want, and turn the screen off while the sound plays on, for Quran or radio. On TVs that support it. Free.</p></li>
+      </ul>
     </section>
 
     <section>
